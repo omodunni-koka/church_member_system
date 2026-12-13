@@ -2,214 +2,322 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>RCCG Trinity Excellence Admin Dashboard</title>
+    <title>TEMMS Admin Dashboard</title>
 
     <style>
-
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
-            font-family:Arial, Helvetica, sans-serif;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
         }
 
-        body{
-            background:#f5f7fb;
-            padding:30px;
+        body {
+            background: #f5f7fb;
+            padding: 30px;
         }
 
-        h1{
-            color:#0d47a1;
-            margin-bottom:20px;
+        /* LOGIN */
+
+        #loginSection {
+            max-width: 420px;
+            margin: 80px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
         }
 
-        .top{
-            display:flex;
-            justify-content:space-between;
-            align-items:center;
-            margin-bottom:20px;
-            flex-wrap:wrap;
-            gap:10px;
+        #loginSection h1 {
+            color: #0d47a1;
+            text-align: center;
+            margin-bottom: 10px;
         }
 
-        input{
-            padding:10px;
-            width:300px;
-            border:1px solid #ccc;
-            border-radius:5px;
+        .login-description {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
         }
 
-        button{
-            padding:10px 15px;
-            background:#0d47a1;
-            color:white;
-            border:none;
-            border-radius:5px;
-            cursor:pointer;
+        .form-group {
+            margin-bottom: 18px;
         }
 
-        button:hover{
-            background:#1565c0;
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
         }
 
-        .count{
-            font-size:18px;
-            font-weight:bold;
-            color:#0d47a1;
-            margin-bottom:15px;
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
         }
 
-        .table-container{
-            width:100%;
-            overflow-x:auto;
-            background:white;
+        button {
+            padding: 11px 16px;
+            background: #0d47a1;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
         }
 
-        table{
-            width:100%;
-            min-width:1100px;
-            border-collapse:collapse;
-            background:white;
+        button:hover {
+            background: #1565c0;
         }
 
-        th,
-        td{
-            padding:12px;
-            border:1px solid #ddd;
-            text-align:left;
-            vertical-align:middle;
+        #loginBtn {
+            width: 100%;
         }
 
-        th{
-            background:#0d47a1;
-            color:white;
-            white-space:nowrap;
+        #loginError {
+            color: #d50000;
+            margin-top: 15px;
+            text-align: center;
         }
 
-        tr:nth-child(even){
-            background:#f8f8f8;
+        /* DASHBOARD */
+
+        h1 {
+            color: #0d47a1;
+            margin-bottom: 20px;
         }
 
-        .passport{
-            width:60px;
-            height:60px;
-            object-fit:cover;
-            border-radius:50%;
-            border:2px solid #0d47a1;
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
-        .no-photo{
-            color:#888;
-            font-size:13px;
+        #search {
+            padding: 10px;
+            width: 300px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
         }
 
-        .delete-btn{
-            background:#d50000;
+        .count {
+            font-size: 18px;
+            font-weight: bold;
+            color: #0d47a1;
+            margin-bottom: 15px;
         }
 
-        .delete-btn:hover{
-            background:#b71c1c;
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            background: white;
         }
 
-        .empty{
-            text-align:center;
-            padding:30px;
-            color:#777;
+        table {
+            width: 100%;
+            min-width: 1100px;
+            border-collapse: collapse;
+            background: white;
         }
 
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #0d47a1;
+            color: white;
+            white-space: nowrap;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f8f8;
+        }
+
+        .delete-btn {
+            background: #d50000;
+        }
+
+        .delete-btn:hover {
+            background: #b71c1c;
+        }
+
+        .passport {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #0d47a1;
+        }
+
+        #dashboardSection {
+            display: none;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-header h1 {
+            margin-bottom: 0;
+        }
+
+        #logoutBtn {
+            background: #d50000;
+        }
+
+        #logoutBtn:hover {
+            background: #b71c1c;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            #loginSection {
+                margin: 40px auto;
+                padding: 25px;
+            }
+
+            #search {
+                width: 100%;
+            }
+        }
     </style>
 
 </head>
 
-
 <body>
 
+    <!-- ADMIN LOGIN -->
 
-<h1>
-    RCCG Trinity Excellence Admin Dashboard
-</h1>
+    <section id="loginSection">
 
+        <h1>TEMMS Admin</h1>
 
-<div class="count">
+        <p class="login-description">
+            Sign in to access the member dashboard.
+        </p>
 
-    Total Members:
-    <span id="totalMembers">0</span>
+        <form id="loginForm">
 
-</div>
+            <div class="form-group">
 
+                <label for="adminEmail">Email Address</label>
 
-<div class="top">
+                <input
+                    type="email"
+                    id="adminEmail"
+                    placeholder="Enter admin email"
+                    required
+                >
 
+            </div>
 
-    <input
-        type="text"
-        id="search"
-        placeholder="Search name, phone or email...">
+            <div class="form-group">
 
+                <label for="adminPassword">Password</label>
 
-    <button onclick="exportExcel()">
+                <input
+                    type="password"
+                    id="adminPassword"
+                    placeholder="Enter password"
+                    required
+                >
 
-        Export to Excel
+            </div>
 
-    </button>
+            <button type="submit" id="loginBtn">
+                Login
+            </button>
 
+            <p id="loginError"></p>
 
-</div>
+        </form>
 
-
-
-<div class="table-container">
-
-
-<table>
-
-
-<thead>
-
-<tr>
-
-<th>Passport</th>
-
-<th>Name</th>
-
-<th>Phone</th>
-
-<th>Email</th>
-
-<th>Date of Birth</th>
-
-<th>Gender</th>
-
-<th>Address</th>
-
-<th>Department</th>
-
-<th>Actions</th>
-
-</tr>
-
-</thead>
+    </section>
 
 
-<tbody id="memberTable">
+    <!-- ADMIN DASHBOARD -->
 
-</tbody>
+    <section id="dashboardSection">
+
+        <div class="dashboard-header">
+
+            <h1>
+                RCCG Trinity Excellence Admin Dashboard
+            </h1>
+
+            <button id="logoutBtn">
+                Logout
+            </button>
+
+        </div>
+
+        <div class="count">
+
+            Total Members:
+            <span id="totalMembers">0</span>
+
+        </div>
+
+        <div class="top">
+
+            <input
+                type="text"
+                id="search"
+                placeholder="Search name, phone or email..."
+            >
+
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Passport</th>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Date of Birth</th>
+                        <th>Gender</th>
+                        <th>Address</th>
+                        <th>Department</th>
+                        <th>Actions</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="memberTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
 
 
-</table>
-
-
-</div>
-
-
-
-<script type="module" src="admin.js"></script>
-
+    <script type="module" src="admin.js"></script>
 
 </body>
 
